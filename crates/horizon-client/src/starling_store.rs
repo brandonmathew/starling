@@ -1,6 +1,6 @@
 //! What a phone reads of Starling's mod build service straight from GitHub, so the service (a
 //! Cloudflare Worker, whose free plan counts every request) is asked as little as can be
-//! (game/starling/native_builds.rs, on Android). Mirrors starling-client/mod-builds:
+//! (game/starling/native_builds.rs, on Android). Mirrors brandonmathew/mod-builds:
 //! worker/src/index.js and scripts/store.py.
 //!
 //! - Compile (v1), the game with all the native mods: the service answers a build with its job and
@@ -17,7 +17,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
 /// The repository Starling's own service builds in, when its answer doesn't name one.
-pub const STORE_REPO: &str = "starling-client/mod-builds";
+pub const STORE_REPO: &str = "brandonmathew/mod-builds";
 /// The store's own release, and its list of builds.
 pub const STORE_TAG: &str = "store";
 pub const BUILDS: &str = "builds.json";
@@ -483,8 +483,8 @@ mod tests {
             ["results-7".to_owned(), "results".to_owned()]
         );
         assert_eq!(
-            download("starling-client/mod-builds", "results-7", "j.json"),
-            "https://github.com/starling-client/mod-builds/releases/download/results-7/j.json"
+            download("brandonmathew/mod-builds", "results-7", "j.json"),
+            "https://github.com/brandonmathew/mod-builds/releases/download/results-7/j.json"
         );
     }
 

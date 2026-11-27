@@ -2,14 +2,14 @@
 //! (game/update_offer.rs) and the native mod builds (game/native_builds.rs), on Android.
 //!
 //! Starling and Horizon Android are one project now, in the organisation's repository
-//! (starling-client/starling); Starling's own (JuanLuci/starling) is where its releases came out
+//! (brandonmathew/starling); Starling's own (JuanLuci/starling) is where its releases came out
 //! before, and still do until the merged one. Both are asked, the organisation's first, so an
 //! install follows the releases wherever they come out. The organisation's repository also holds
 //! Horizon Android's releases (its APKs are named after it) and preview builds of Starling
 //! (`starling-preview-...`): only an APK named `starling-<version>-...` is an update.
 
 /// The repositories, as GitHub's API names them, the organisation's first.
-pub const REPOSITORIES: [&str; 2] = ["starling-client/starling", "JuanLuci/starling"];
+pub const REPOSITORIES: [&str; 1] = ["brandonmathew/starling"];
 
 /// A repository's latest release, as GitHub's API serves it.
 pub fn latest_url(repository: &str) -> String {
@@ -110,7 +110,7 @@ pub fn newest(updates: impl IntoIterator<Item = Update>) -> Option<Update> {
 
 /// Where Starling's own build service is: a file on the organisation's protected branch, so the
 /// service can move without an update.
-pub const BUILD_SERVER_URL: &str = "https://raw.githubusercontent.com/starling-client/starling/starling/packaging/android/build-server.txt";
+pub const BUILD_SERVER_URL: &str = "https://raw.githubusercontent.com/brandonmathew/starling/starling/packaging/android/build-server.txt";
 
 /// `text` as a build server's address, when it is one: HTTPS to a host, maybe with a port, and
 /// nothing else (no account, path or query to hide where it really goes).

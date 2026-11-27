@@ -107,9 +107,9 @@ Nothing there cuts the terrain's GPU work (no LOD rings, no merged faces). What 
 ## How to try a change on the phone
 
 - **A test APK that installs over the release** (keeps the phone's data):
-  `gh workflow run android.yml --repo starling-client/starling --ref starling -f release_key=true`. It signs
+  `gh workflow run android.yml --repo brandonmathew/starling --ref starling -f release_key=true`. It signs
   with the release key and builds with the fast profile, does not publish, and the artifact is kept one
-  day (`gh run download <id> -R starling-client/starling -n starling-apk`). About 11 minutes. Only the
+  day (`gh run download <id> -R brandonmathew/starling -n starling-apk`). About 11 minutes. Only the
   `starling` branch and v* tags reach the key's `release` environment: a branch of its own is tried as a
   Starling Preview (any push or `workflow_dispatch`), which installs beside the release.
 - **adb**: wireless debugging, the phone at home on 192.168.1.x (its address changes; the port too, the

@@ -617,7 +617,7 @@ fn fetch_library(
 // ---- Compile v2: a library per mod, from the store ---------------------------------------------
 //
 // With the game as a set of Rust libraries (an APK built with -C prefer-dynamic), each native mod
-// is a small library of its own, built once per game build (starling-client/mod-builds,
+// is a small library of its own, built once per game build (brandonmathew/mod-builds,
 // scripts/store.py). Compile reads the store on GitHub, asks the service only for a mod the store
 // doesn't have, and leaves in the app's own files:
 //

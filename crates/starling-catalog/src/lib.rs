@@ -25,7 +25,7 @@ use std::collections::HashSet;
 use std::{fs, path::Path};
 
 const MODRINTH_API: &str = "https://api.modrinth.com/v2/search";
-const USER_AGENT: &str = "starling-client/starling (github.com/starling-client/starling)";
+const USER_AGENT: &str = "brandonmathew/starling (github.com/brandonmathew/starling)";
 /// The build service makes ARM64 libraries only, so a native mod would stay unbuilt elsewhere.
 const NATIVE_MODS_BUILD: bool = cfg!(any(target_arch = "aarch64", not(target_os = "android")));
 /// The largest shader pack the catalog downloads.
@@ -558,7 +558,7 @@ mod backend {
     /// What the browser's requests say they are.
     pub const VERSION: &str = "android";
     /// Whose app the requests come from (their user agent).
-    pub const REPO: &str = "starling-client/starling";
+    pub const REPO: &str = "brandonmathew/starling";
     static HOME: OnceLock<PathBuf> = OnceLock::new();
 
     pub fn game_home() -> PathBuf {

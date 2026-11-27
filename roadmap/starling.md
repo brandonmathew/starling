@@ -178,7 +178,7 @@ Every option you see works, and those a phone can't use don't clutter the menus.
 - **A store release**, once the first releases have been played for a while.
 - **More of the game open to mods**, guided by porting popular Java mods (see
   [mod-porting](../docs/mod-porting.md)).
-- **Horizon's native mods** ([horizon-mixins](https://github.com/horizon-rust/horizon-mixins)):
+- **Horizon's native mods** ([horizon-mixins](https://github.com/brandonmathew/horizon-mixins)):
   mixins rewrite the game's source and the game is built again with them, each mod for one Horizon
   revision. On a phone that needs Starling at that revision and a way to build it there.
 - **A mod browser made for a phone.**

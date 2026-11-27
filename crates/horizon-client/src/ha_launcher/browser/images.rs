@@ -20,7 +20,7 @@ const HOSTS: [&str; 7] = [
     "https://edge.forgecdn.net/",
     // Horizon's registry's icons (its GitHub Pages), and the mirror kept at the address it had
     // before the repositories moved to the horizon-rust organization.
-    "https://horizon-rust.github.io/horizon-mods/",
+    "https://brandonmathew.github.io/horizon-mods/",
     "https://ludovic111.github.io/horizon-mods/",
 ];
 /// The most an image may weigh before decoding.

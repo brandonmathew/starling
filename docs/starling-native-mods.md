@@ -95,7 +95,7 @@ Each new release needs `versions.json` updated and the clean cache rebuilt on it
 (`via=github`). The player needs no GitHub account, and the APK holds no secret.
 
 1. The gateway keeps the request's mods under a random name and runs the `build.yml` workflow of the public
-   `starling-client/mod-builds` repository with that name, using a token that may only run that repository's workflows
+   `brandonmathew/mod-builds` repository with that name, using a token that may only run that repository's workflows
    (systemd's `LoadCredential`, `github-token`). Without the token this door is shut.
 2. The runner restores the clean cache `base.yml` made for that version, fetches the mods, and runs
    `mod_build_once.py`: the same checks and the same sandbox as the service, so a mod's code has no network and can't see

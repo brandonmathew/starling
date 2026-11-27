@@ -19,7 +19,7 @@ import sys
 import urllib.request
 import zipfile
 
-INDEX = "https://horizon-rust.github.io/horizon-mods/index.json"
+INDEX = "https://brandonmathew.github.io/horizon-mods/index.json"
 
 
 def fetch(root: pathlib.Path) -> None:

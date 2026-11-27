@@ -15,7 +15,7 @@ const HOSTS: [&str; 5] = [
     "https://mediafilez.forgecdn.net/",
     horizon_mod_package::index::FILE_HOST,
     // The registry's files at their address before the move to horizon-rust (GitHub redirects it).
-    "https://github.com/ludovic111/horizon-mods/releases/download/",
+    "https://github.com/brandonmathew/horizon-mods/releases/download/",
 ];
 /// `https://github.com/<owner>/<repo>/releases/download/<tag>/<name>`: a release asset of a mod's
 /// own repository, which the registry's index lists once its release passed the registry's checks

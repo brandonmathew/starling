@@ -1,4 +1,4 @@
-// Adapted from Starling (https://github.com/starling-client/starling, `android` branch at
+// Adapted from Starling (https://github.com/brandonmathew/starling, `android` branch at
 // 150a414b09a1, `crates/horizon-client-render/src/touch/layout.rs`), written by Vasysik and the
 // Starling contributors. Copyright (c) 2026 Ludovic Marie and the Horizon contributors, under the
 // same MIT license as Horizon (LICENSE at the repository root).

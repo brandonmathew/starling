@@ -54,7 +54,7 @@ The screen has no on/off switch; the launcher and `horizon-mods.txt` decide whic
 ## Horizon's own mods
 
 Horizon's optional extras are native mods in
-[horizon-rust/horizon-mods](https://github.com/horizon-rust/horizon-mods), under `native/<name>/`:
+[brandonmathew/horizon-mods](https://github.com/brandonmathew/horizon-mods), under `native/<name>/`:
 
 | Mod | Folder | Adds |
 | --- | --- | --- |

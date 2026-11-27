@@ -75,7 +75,7 @@ JOB = re.compile(r"[0-9a-f]{24}")
 LIBRARY = "libhorizon_android.so"
 CHUNK = 256 * 1024
 GITHUB_API = os.environ.get("GITHUB_API", "https://api.github.com")
-GITHUB_REPO = os.environ.get("GITHUB_BUILDS_REPO", "starling-client/mod-builds")
+GITHUB_REPO = os.environ.get("GITHUB_BUILDS_REPO", "brandonmathew/mod-builds")
 GITHUB_WORKFLOW = "build.yml"
 PUBLIC_URL = os.environ.get("GATEWAY_PUBLIC_URL", "")
 # Runs at once: the rest wait here, where their place in line can be told. A free organization runs

@@ -28,7 +28,7 @@ pub(super) fn failed(id: &str) -> Option<String> {
 /// Modrinth asks for an agent naming the program and where to reach its makers.
 fn agent_name() -> String {
     format!(
-        "JuanLuci/starling/{} (github.com/JuanLuci/starling)",
+        "brandonmathew/starling/{} (github.com/brandonmathew/starling)",
         version()
     )
 }

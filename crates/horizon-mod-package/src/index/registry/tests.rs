@@ -56,7 +56,7 @@ icon = "icons/cozy.png"
 authors = ["Horizon"]
 owners = ["ludovic111"]
 license = "MIT"
-source = "https://github.com/horizon-rust/horizon-mods"
+source = "https://github.com/brandonmathew/horizon-mods"
 
 [[versions]]
 version = "1.0.0"
@@ -76,7 +76,7 @@ icon = "icons/glow.png"
 authors = ["Horizon"]
 owners = ["ludovic111"]
 license = "MIT"
-source = "https://github.com/horizon-rust/horizon-mods"
+source = "https://github.com/brandonmathew/horizon-mods"
 
 [[versions]]
 version = "1.0.0"
@@ -147,7 +147,7 @@ impl Scratch {
             registry: &repo,
             files: &files,
             release: super::super::FILE_HOST,
-            site: "https://horizon-rust.github.io/horizon-mods/",
+            site: "https://brandonmathew.github.io/horizon-mods/",
             generated: "2026-10-24T18:00:00Z".into(),
         })
     }
@@ -444,7 +444,7 @@ fn a_new_icon_is_a_new_address() {
     let (path, version) = before.split_once("?v=").unwrap();
     assert_eq!(
         path,
-        "https://horizon-rust.github.io/horizon-mods/icons/coords_hud.png"
+        "https://brandonmathew.github.io/horizon-mods/icons/coords_hud.png"
     );
     assert_eq!(version.len(), 12, "{before}");
     assert_eq!(icon(&s), before, "the same icon keeps its address");
@@ -466,7 +466,7 @@ fn page_fields_and_screenshots_reach_the_index() {
     assert_eq!(p.tags, ["hud", "coordinates"]);
     assert_eq!(
         p.screenshots,
-        ["https://horizon-rust.github.io/horizon-mods/screenshots/coords_hud/1.png"]
+        ["https://brandonmathew.github.io/horizon-mods/screenshots/coords_hud/1.png"]
     );
     Index::parse(&serde_json::to_string(&built).unwrap()).unwrap();
 
