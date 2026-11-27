@@ -77,7 +77,7 @@ pub const MIXINS_TOOL_RELEASES: &str = "https://github.com/brandonmathew/horizon
 /// Where the fork publishes each game build's mod SDK (`sdk-<build id>`) and the game releases
 /// whose `sdk.json` names their build; a release's tag and file follow. `HORIZON_SDK_BASE`
 /// overrides it.
-pub const SDK_RELEASES: &str = "https://github.com/brandonmathew/horizon-mixins/releases/download";
+pub const SDK_RELEASES: &str = "https://github.com/brandonmathew/starling/releases/download";
 
 /// The fork's newest releases, which `cargo horizon-mod` reads to find the one SDK a short sha names.
 pub const SDK_RELEASE_LIST: &str =
