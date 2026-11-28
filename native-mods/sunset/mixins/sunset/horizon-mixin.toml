@@ -852,18 +852,19 @@ bindings = [
   { name = "button", ty = "winit::event::MouseButton", value = "button" },
 ]
 
-# Starling only: every touch funnels through touch_event, and while playing none of them become
-# mouse presses — the GUI takes the touches that land on it here. (mobile_touch itself is
-# Android-cfg'd source, which the weaver refuses; touch_event is unconditional.)
+# Starling only: while playing, touches never become mouse presses — the game offers each one to
+# native mods through native_touch (patch 0016) before the touch controls route it, and the GUI
+# takes the ones that land on it here. (The touch path itself is cfg-gated or cfg-bodied, which
+# the weaver refuses, hence the game's own hook point.)
 [[injection]]
 id = "touch_gui"
 kind = "HEAD"
 cancellable = true
-target = "horizon_client::game::touch::Game<'_>::touch_event"
+target = "horizon_client::game::native_hooks::Game<'_>::native_touch"
 helper = "touch.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "event", ty = "&winit::event::WindowEvent", value = "event" },
+  { name = "t", ty = "&winit::event::Touch", value = "t" },
 ]
 
 [[module]]
