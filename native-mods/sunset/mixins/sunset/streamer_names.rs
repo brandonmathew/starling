@@ -141,7 +141,7 @@ pub fn protect_str(s: &str) -> Option<String> {
         at = to;
     }
     out.extend(&chars[at..]);
-    Some(out)
+    Some(Text::from_spans(spans))
 }
 
 // A styled text with the names replaced (its § codes resolved first), or None when it holds none.
@@ -157,10 +157,10 @@ pub fn protect(text: &Text) -> Option<Text> {
     if found.is_empty() {
         return None;
     }
-    let mut out = Text::default();
-    let mut push = |s: &str, style: &Style| match out.spans.last_mut() {
+    let mut spans: Vec<Span> = Vec::new();
+    let mut push = |s: &str, style: &Style| match spans.last_mut() {
         Some(last) if last.style == *style => last.text.push_str(s),
-        _ => out.spans.push(Span::new(s.to_owned(), style.clone())),
+        _ => spans.push(Span::new(s.to_owned(), style.clone())),
     };
     let mut at = 0;
     let mut one = [0u8; 4];
