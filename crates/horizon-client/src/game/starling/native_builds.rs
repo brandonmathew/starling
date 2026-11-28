@@ -98,6 +98,10 @@ struct Shared {
     status: String,
     /// When the service began compiling: the card counts from it, each frame.
     building_since: Option<Instant>,
+    /// The store can't play the mods on (it has no builds for this game, or a mod needs the
+    /// whole-game Compile): when a compile ends on this, the card opens the builds list
+    /// instead of failing, where a ready-made build of this version is chosen.
+    store_cant: bool,
 }
 
 #[derive(Default)]
@@ -1391,7 +1395,13 @@ fn compile(version: &str, github: bool, shared: &Mutex<Shared>) -> Result<String
             // The whole-game Compile builds no game made of libraries: sent there, one mod the
             // store can't play failed every mod with "That is not a version of the game"
             // (2026-11-20). The player turns that one off instead.
-            FromStore::NotHere(why) => return Err(why),
+            FromStore::NotHere(why) => {
+                shared
+                    .lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .store_cant = true;
+                return Err(why);
+            }
         }
     }
     // The machine that builds sleeps until it is asked: the gateway says so while it wakes.
@@ -1757,18 +1767,29 @@ impl Game<'_> {
             });
         }
         let mut ended = false;
+        let mut to_list = false;
         if (matches!(card.stage, Some(Stage::Downloading(_))) || shared.compiling)
             && let Some(result) = shared.downloaded.take()
         {
-            card.compile_failed = shared.compiling && result.is_err();
+            // The store can't play the mods on: the answer is this version's ready-made
+            // builds, not the store's refusal. Real errors (the network, a damaged
+            // download) still fail with their own text.
+            to_list = shared.store_cant && result.is_err();
+            shared.store_cant = false;
+            card.compile_failed = shared.compiling && result.is_err() && !to_list;
             shared.compiling = false;
-            card.stage = Some(match result {
-                Ok(name) => Stage::Chosen(name),
-                Err(e) => Stage::Failed(e),
-            });
+            if !to_list {
+                card.stage = Some(match result {
+                    Ok(name) => Stage::Chosen(name),
+                    Err(e) => Stage::Failed(e),
+                });
+            }
             ended = true;
         }
         drop(shared);
+        if to_list {
+            self.open_native_builds();
+        }
         // The Mods page says the new build.
         if ended {
             self.refresh_native_game();
@@ -2216,6 +2237,7 @@ impl Game<'_> {
                     }
                     s.compiling = true;
                     s.downloaded = None;
+                    s.store_cant = false;
                     s.status = String::new();
                 }
                 let _ = std::thread::Builder::new()
