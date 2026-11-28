@@ -2719,23 +2719,6 @@ bindings = [
 ]
 
 [[injection]]
-id = "mount_xp"
-kind = "HEAD"
-cancellable = true
-target = "horizon_client_render::hud_layout::experience_colored"
-helper = "mount_xp_hook.rs"
-bindings = [
-  { name = "number", ty = "Option<u32>", value = "number" },
-  { name = "outline", ty = "Option<u32>", value = "outline" },
-  { name = "w", ty = "i32", value = "w" },
-  { name = "h", ty = "i32", value = "h" },
-  { name = "progress", ty = "f32", value = "progress" },
-  { name = "level", ty = "i32", value = "level" },
-  { name = "bar", ty = "bool", value = "bar" },
-  { name = "width", ty = "&dyn Fn(&str) -> i32", value = "width" },
-]
-
-[[injection]]
 id = "item_durability"
 kind = "HEAD"
 cancellable = true
