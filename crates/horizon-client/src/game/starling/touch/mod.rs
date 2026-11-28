@@ -831,6 +831,11 @@ impl Game<'_> {
             }
             return true;
         }
+        // A native mod may take the touch (an open mod GUI, say) before the
+        // touch controls route it.
+        if self.native_touch(t) {
+            return true;
+        }
         #[cfg(target_os = "android")]
         if self.mobile_controls_enabled() {
             self.mobile_touch(t, event_loop, id);
