@@ -141,7 +141,7 @@ pub fn protect_str(s: &str) -> Option<String> {
         at = to;
     }
     out.extend(&chars[at..]);
-    Some(Text::from_spans(spans))
+    Some(out)
 }
 
 // A styled text with the names replaced (its § codes resolved first), or None when it holds none.
@@ -174,7 +174,7 @@ pub fn protect(text: &Text) -> Option<Text> {
     for &(c, style) in &styled[at..] {
         push(c.encode_utf8(&mut one), style);
     }
-    Some(out)
+    Some(Text::from_spans(spans))
 }
 
 #[cfg(test)]
