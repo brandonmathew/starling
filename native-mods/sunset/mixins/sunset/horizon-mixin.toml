@@ -1080,16 +1080,6 @@ target = "horizon_client::game::scoreboard::Game<'_>::draw_scoreboard"
 helper = "scoreboard_hook.rs"
 bindings = []
 
-# The scoreboard sidebar's draws, measured for the layout editor and moved to where it was dragged.
-[[injection]]
-id = "scoreboard_offset"
-kind = "RETURN"
-target = "horizon_client_render::hud_overlays::sidebar"
-helper = "scoreboard_offset_hook.rs"
-bindings = [
-  { name = "value", ty = "Vec<GuiDraw>", value = "$value" },
-]
-
 [[injection]]
 id = "arm-pose"
 kind = "HEAD"
