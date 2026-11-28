@@ -1346,23 +1346,6 @@ bindings = [
 ]
 
 [[injection]]
-id = "font"
-kind = "HEAD"
-target = "horizon_client_render::font::Font::load"
-helper = "font_hook.rs"
-bindings = [
-]
-
-# Since nightly 9f42064 the HUD atlas loads its fonts through load_over (pack overlay over the game resources).
-[[injection]]
-id = "font_over"
-kind = "HEAD"
-target = "horizon_client_render::font::Font::load_over"
-helper = "font_over_hook.rs"
-bindings = [
-]
-
-[[injection]]
 id = "text"
 kind = "HEAD"
 cancellable = true
