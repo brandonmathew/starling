@@ -3327,6 +3327,18 @@ impl Game<'_> {
     /// server's client for the uses it predicts. Answer the same on both,
     /// and change the world only on the server (`native_window` is false
     /// there), not on a server's client.
+    /// The level of the world this game itself simulates, for the dimension
+    /// named: the serving game's own level (a dedicated server's, a LAN
+    /// host's, single player's server thread), and none on a pure client,
+    /// which simulates nothing. Native mods that read the world they run
+    /// (seed finding, ore prediction) ask here.
+    pub(in crate::game) fn native_level(&self, dim: &str) -> Option<&crate::save::Level> {
+        (self.serving.is_some() && self.dim.id() == dim).then_some(&self.level)
+    }
+    /// The seed of a level `native_level` gave.
+    pub(in crate::game) fn native_level_seed(&self, level: &crate::save::Level) -> Option<i64> {
+        Some(level.seed)
+    }
     pub(in crate::game) fn native_living_entity_use_item_start(
         &mut self,
         stack: &ItemStack,
