@@ -1732,20 +1732,6 @@ helper = "client_brand_worker.rs"
 bindings = [{ name = "counters", ty = "&crate::net::sunset_client_brand::CountersCell", value = "shared_counters" }]
 
 [[injection]]
-id = "client_brand_start"
-kind = "AFTER_ASSIGN"
-target = "horizon_client::net::Session::start"
-selector = "Arc::new"
-require = 5
-ordinal = 2
-helper = "client_brand_start.rs"
-bindings = [
-  { name = "address", ty = "&str", value = "address" },
-  { name = "local", ty = "&Option<horizon_protocol::connection::Pipe>", value = "&local" },
-  { name = "counters", ty = "&std::sync::Arc<crate::net::sunset_client_brand::CountersCell>", value = "$local_ref:counters:0" },
-]
-
-[[injection]]
 id = "client_brand_disconnect"
 kind = "HEAD"
 target = "horizon_client::net::Session::disconnect"
