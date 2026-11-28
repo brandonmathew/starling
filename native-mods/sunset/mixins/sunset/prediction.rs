@@ -155,7 +155,7 @@ fn context<'a>(game: &'a Game<'_>, target: &Target) -> Option<CollisionContext<'
         false,
     ))
 }
-fn subject(game: &Game<'_>, id: u32) -> Option<PowderSnowSubject<'_>> {
+fn subject(game: &Game<'_>, id: u32) -> Option<PowderSnowSubject<'static>> {
     let mob = game.mobs.iter().find(|m| m.id == id)?;
     Some(PowderSnowSubject {
         fall_distance: mob.fall_distance,

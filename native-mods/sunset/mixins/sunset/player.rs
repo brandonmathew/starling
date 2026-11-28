@@ -877,7 +877,7 @@ pub(super) const PRESETS: [(&str, f64, f64, f64, f64, &str); 4] = [
 pub(super) fn plan_item(game: &Game<'_>, stack: &horizon_client::items::ItemStack) -> plan::Item {
     let info = game.res.items().get(&stack.item);
     let modifier = |attribute: &str| {
-        info.as_ref().map_or(0.0, |i| i.modifiers.iter().filter(|m| m.0 == attribute).map(|m| m.2 as f32).sum::<f32>())
+        info.as_ref().map_or(0.0, |i| i.modifiers.iter().filter(|m| m.attribute == attribute).map(|m| m.amount as f32).sum::<f32>())
     };
     let mining = info.as_ref().map_or(1.0, |i| i.tool.iter().filter_map(|r| r.speed).fold(i.tool_default_speed.max(1.0), f32::max));
     plan::Item {
