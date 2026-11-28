@@ -4681,6 +4681,12 @@ impl Game<'_> {
             shadow,
         );
     }
+    /// A touch, offered to native mods before the touch controls route it;
+    /// true when a mod took it, and the game routes it no further. The stock
+    /// game takes none.
+    pub(in crate::game) fn native_touch(&mut self, _t: &winit::event::Touch) -> bool {
+        false
+    }
     /// The clock of the world this window shows, for client mods: its game
     /// time and time of day as the server last sent them
     /// (`ClientboundSetTimePacket`), advanced each tick between packets; none
