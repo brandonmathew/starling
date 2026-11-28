@@ -7,7 +7,7 @@ fn sunset_timer_hook(this: &mut FixedStep, elapsed: std::time::Duration) -> std:
     if m == 1.0 || sunset_timer::BUSY.swap(true, Relaxed) {
         return std::ops::ControlFlow::Continue(());
     }
-    let ticks = this.advance(elapsed.mul_f32(m));
+    let ticks = this.advance(elapsed.mul_f32(m), this.tick_target_millis());
     sunset_timer::BUSY.store(false, Relaxed);
     std::ops::ControlFlow::Break(ticks)
 }

@@ -1450,7 +1450,7 @@ target = "horizon_client::motion::<MotionWorld<'_,'_,'_> as LivingAirWorld>::mov
 selector = "MotionWorld::move_self"
 require = 1
 ordinal = 0
-argument = 1
+argument = 2
 helper = "move_hook.rs"
 bindings = [
   { name = "value", ty = "Vec3", value = "$value" },
