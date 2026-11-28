@@ -1025,6 +1025,7 @@ bindings = [
   { name = "state", ty = "&ItemRenderState", value = "state" },
   { name = "pose", ty = "glam::Mat4", value = "pose" },
   { name = "light", ty = "u32", value = "light" },
+  { name = "partial", ty = "f32", value = "partial" },
   { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
 ]
 
@@ -1091,6 +1092,7 @@ bindings = [
   { name = "left", ty = "bool", value = "left" },
   { name = "m", ty = "glam::Mat4", value = "m" },
   { name = "light", ty = "u32", value = "light" },
+  { name = "partial", ty = "f32", value = "partial" },
   { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
 ]
 

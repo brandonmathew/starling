@@ -73,7 +73,7 @@ pub(crate) fn command(game: &mut Game<'_>, args: &[&str]) -> Result<String, Stri
         let stopped = cancel(game, "navigation stopped");
         return Ok(if stopped { "Stopped walking." } else { "Not walking anywhere." }.into());
     };
-    game.playing().map_err(|e| e.to_string())?;
+    if !game.playing() { return Err("Not in a world.".into()); }
     if game.screen_over_playing() || game.sleeping.is_some() { return Err("Close the prompt and wake up before walking.".into()); }
     crate::game::sunset_movement_owner::can_acquire(game)?;
     let p = game.player.as_ref().ok_or("No player.")?;
@@ -122,7 +122,7 @@ pub(crate) fn frame(game: &mut Game<'_>) {
     let Some((rx, dim)) = walk.as_ref() else {
         return;
     };
-    if *dim != game.dim.id() || !game.native_on("sunset") || crate::game::sunset::gui_open() || game.playing().is_err()
+    if *dim != game.dim.id() || !game.native_on("sunset") || crate::game::sunset::gui_open() || !game.playing()
         || game.screen_over_playing() || game.sleeping.is_some() {
         cancel(game, "stopped: a screen opened or Sunset was turned off");
     }

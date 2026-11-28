@@ -68,7 +68,7 @@ pub(super) fn tick(game: &mut Game<'_>, esp: Option<&Module>) {
         .mobs
         .iter()
         .filter(|mob| mob.kind.id == "minecraft:player" && mob.alive() && !mob.removed && Some(mob.id as i32) != own)
-        .filter(|mob| mob.extra.main_hand.as_deref().is_some_and(|item| listed(game, m.t("Murderer items"), item)))
+        .filter(|mob| mob.extra.main_hand_id().is_some_and(|item| listed(game, m.t("Murderer items"), item)))
         .filter(|mob| finder(|f| f.suspects.iter().all(|s| s.0 != mob.id)))
         .map(|mob| (mob.id, names.iter().find(|n| n.0 == mob.id).map_or_else(|| format!("#{}", mob.id), |n| n.1.clone())))
         .collect();

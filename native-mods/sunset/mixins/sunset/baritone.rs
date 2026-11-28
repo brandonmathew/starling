@@ -183,7 +183,7 @@ pub(super) fn maintain(game: &mut Game<'_>) {
         else {
             let held = super::sunset::native_held_input(game);
             (owner::MOVE_KEYS.iter().any(|k| held.0.contains(k)) || !held.1.is_empty() || actions::slot_changed(game)
-                || (game.yaw, game.pitch) != view || game.selected != selected || !game.hotbar_presses.is_empty())
+                || (game.yaw, game.pitch) != view || game.selected != selected || !game.hotbar_presses.entries().is_empty())
                 .then_some(StopReason::InputOverride)
         };
     if let Some(reason) = reason { stop(game, reason); }

@@ -194,6 +194,7 @@ pub(super) fn pre_tick(game: &mut Game<'_>) {
         shift: m.b("Sneak") && (m.p("Mode") != "GrimAC" || !game.settings.toggle_crouch) && held(KeyCode::ShiftLeft),
         sprint: m.b("Sprint") && (m.p("Mode") != "GrimAC" || !game.settings.toggle_sprint) && (on("Sprint") || held(KeyCode::ControlLeft)),
         analog: None,
+        sprint_suppressed: false,
     });
     horizon_client::motion::sunset_motion::set_screen_keys(screen_keys);
     let mut injected = Vec::new();

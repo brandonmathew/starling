@@ -823,7 +823,9 @@ fn auto_steal(game: &mut Game<'_>, m: &Module) {
     // A chest of your own world, or the menu a server opened.
     let (id, size) = match game.container {
         Some(key) if matches!(game.container_kind(), Some(super::BlockEntity::Chest(_))) => {
-            (key.0 ^ key.1.rotate_left(10) ^ key.2.rotate_left(20) | 1, game.container_size())
+            // Starling has no Game::container_size; the open chest's own slot count is the menu's.
+            let Some(super::BlockEntity::Chest(items)) = game.world.block_entities.get(&key) else { return };
+            (key.0 ^ key.1.rotate_left(10) ^ key.2.rotate_left(20) | 1, items.len())
         }
         Some(_) => return,
         None => {

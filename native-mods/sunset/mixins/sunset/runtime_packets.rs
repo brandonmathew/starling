@@ -390,7 +390,7 @@ pub(super) fn fall_cleared(game: &Game<'_>) -> bool {
     p.fluids.was_touching_water
         || (game.creative && p.flying)
         || game.spectator()
-        || game.block_in_tag("minecraft:climbable", &game.block_name(feet))
+        || game.block_in_tag("minecraft:climbable", &game.block_name(feet)) == Some(true)
 }
 
 // Nothing of a fall is counted (Damage fly's self damage adds exactly its own).

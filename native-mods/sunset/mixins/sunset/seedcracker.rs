@@ -367,9 +367,9 @@ impl WorkerInput {
         let dimension = match game.dim { super::Dim::Nether => Dimension::Nether, super::Dim::End => Dimension::End, _ => Dimension::Overworld };
         let local = if *FORCE_CRACK { None } else { match &game.remote {
             None => game.native_level(game.dim.id()).and_then(|l| game.native_level_seed(l)).map(LocalSeed::Direct),
-            Some(remote) if game.integrated.is_some() => remote.save_folder.as_ref().and_then(|folder| {
+            Some(_) if game.integrated.is_some() => game.integrated.as_ref().and_then(|server| {
                 // This is the integrated server's actual save folder, not a server address or seed guess.
-                std::env::current_dir().ok().map(|p| LocalSeed::Saved(p.join("saves").join(folder)))
+                std::env::current_dir().ok().map(|p| LocalSeed::Saved(p.join("saves").join(&server.save_folder)))
             }),
             _ => None,
         } };

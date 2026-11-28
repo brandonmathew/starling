@@ -412,10 +412,10 @@ pub(super) fn observed_shield(game: &Game<'_>, id: u32) -> bool {
     let Some(mob) = game.mobs.iter().find(|m| m.id == id && m.alive() && !m.removed) else {
         return false;
     };
-    if !mob.extra.blocking || mob.extra.using_item <= 0 {
+    if mob.extra.use_animation != horizon_core::use_animation::UseAnimation::Block || mob.extra.using_item <= 0 {
         return false;
     }
-    let used = if mob.extra.using_off_hand { mob.extra.off_hand.as_ref() } else { mob.extra.main_hand.as_ref() };
+    let used = if mob.extra.using_off_hand { mob.extra.off_hand_id() } else { mob.extra.main_hand_id() };
     let Some(component) = used.and_then(|item| game.res.items().get(item)).and_then(|i| i.blocks_attacks.as_ref()) else {
         return false;
     };
@@ -440,7 +440,7 @@ pub(super) fn observed_shield(game: &Game<'_>, id: u32) -> bool {
 // A shield in either of `id`'s hands, raised or not.
 fn holds_shield(game: &Game<'_>, id: u32) -> bool {
     game.mobs.iter().find(|m| m.id == id).is_some_and(|mob| {
-        [mob.extra.main_hand.as_ref(), mob.extra.off_hand.as_ref()]
+        [mob.extra.main_hand_id(), mob.extra.off_hand_id()]
             .into_iter()
             .flatten()
             .any(|item| game.res.items().get(item).is_some_and(|i| i.blocks_attacks.is_some()))
@@ -1386,7 +1386,7 @@ pub(super) fn tick(game: &mut Game<'_>) {
         }
         return;
     }
-    if !allowed(game) || acted(game) || game.attack_clicks > 0 || game.clicks.miss_time > 0 || state(|s| s.lease.is_some()) {
+    if !allowed(game) || acted(game) || game.attack_clicks.count() > 0 || game.clicks.miss_time > 0 || state(|s| s.lease.is_some()) {
         return;
     }
     if let Some(m) = section(SPEAR)
@@ -1420,7 +1420,7 @@ pub(super) fn tick(game: &mut Game<'_>) {
 
 // A hit went out this tick: the game's own click and use wait.
 pub(super) fn claim_tick(game: &mut Game<'_>) {
-    game.attack_clicks = 0;
+    game.attack_clicks.clear();
     game.clicks.miss_time = game.clicks.miss_time.max(1);
     game.clicks.right_click_delay = game.clicks.right_click_delay.max(2);
     game.use_delay = game.use_delay.max(2);

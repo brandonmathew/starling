@@ -357,13 +357,13 @@ fn own(game: &Game<'_>, id: u32) -> bool {
 
 // What a player shows: main hand (and its count when the server sent it with its stack), off hand, head to feet.
 fn shown(mob: &horizon_client::mobs::Mob) -> ([Option<ItemStack>; SHOWN], Option<u32>) {
+    // Starling keeps what a mob holds and wears in its Equipment, one stack per slot.
     let e = &mob.extra;
-    let by_id = |id: &Option<std::sync::Arc<str>>| id.as_ref().map(|id| ItemStack::new(id, 1));
-    let main_stack = e.main_hand_stack().cloned();
+    let main_stack = e.equipment.get(horizon_items::equipment::MAINHAND).cloned();
     let count = main_stack.as_ref().map(|s| s.count);
-    let main = main_stack.or_else(|| by_id(&e.main_hand));
-    let worn = |a: usize, id: &Option<std::sync::Arc<str>>| e.armor[a].clone().filter(|s| Some(&s.item) == id.as_ref()).or_else(|| by_id(id));
-    ([main, by_id(&e.off_hand), worn(0, &e.head), worn(1, &e.chest), worn(2, &e.legs), worn(3, &e.feet)], count)
+    let slot = |s: usize| e.equipment.get(s).cloned();
+    ([main_stack, slot(horizon_items::equipment::OFFHAND), slot(horizon_items::equipment::HEAD),
+        slot(horizon_items::equipment::CHEST), slot(horizon_items::equipment::LEGS), slot(horizon_items::equipment::FEET)], count)
 }
 
 pub(super) fn tick(game: &mut Game<'_>, mods: &[Module]) {
@@ -634,7 +634,7 @@ pub(super) fn draw(game: &Game<'_>, cam: &Camera, mods: &[Module], out: &mut imp
                     bottom = row(game, out, &icons, tail.as_deref(), x, bottom, (size * 0.8).round());
                 }
             }
-            let main_count = mob.extra.main_hand_stack().map(|s| s.count);
+            let main_count = mob.extra.equipment.get(horizon_items::equipment::MAINHAND).map(|s| s.count);
             let order = [2, 3, 4, 5, 0, 1];
             let icons: Vec<(&ItemStack, Option<u32>, bool)> = order
                 .iter()

@@ -358,7 +358,7 @@ fn reduced(mut defenses: Defenses<'_>, damage: f32) -> Option<f64> {
     }
     let armored = damage_reduction::after_armor(&mut defenses, damage).ok()?;
     let result = damage_reduction::after_magic(&mut defenses, armored).ok()?;
-    (result.is_finite() && result >= 0.0).then_some(f64::from(result))
+    (result.damage.is_finite() && result.damage >= 0.0).then_some(f64::from(result.damage))
 }
 
 pub(super) fn local_damage(game: &mut Game<'_>, blast: Blast, budget: &mut Budget) -> Option<Prediction> {
@@ -475,14 +475,15 @@ pub(super) fn reduce_target_hurt_raw(game: &Game<'_>, target: &Target, sample: T
         return None;
     }
     let mob = game.mobs.iter().find(|m| m.id == target.id && !m.removed && m.alive())?;
-    let (armor, toughness) = mob.worn_armor();
-    let resistance = mob.extra.effects.iter().find(|e| e.0 == "resistance" && e.1 != 0).map(|e| e.2);
+    // Starling's own total for the mob (type base plus what it wears), where the fork kept a worn-only pair.
+    let (armor, toughness) = horizon_client::mobs::armor::values(mob);
+    let resistance = mob.extra.effects.iter().find(|e| e.id == "minecraft:resistance").map(|e| e.amplifier);
     let protection = horizon_client::mobs::gear::protection(mob, horizon_client::mobs::DamageKind::Explosion);
     reduced(
         Defenses {
             source: source(game, sample.blast)?,
-            armor: f64::from(mob.kind.armor + armor),
-            toughness: f64::from(mob.kind.armor_toughness + toughness),
+            armor: f64::from(armor),
+            toughness: f64::from(toughness),
             resistance,
             protection,
         },

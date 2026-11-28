@@ -208,6 +208,10 @@ mod native {
             collision_binding: game.collision,
             resources: game.motion,
             health: &game.health_resources,
+            tag_items: None,
+            loop_context: &game.loop_context,
+            damage_hooks: &game.damage_hooks,
+            block_registries: Some(&game.pack.block_registries),
         }
         .no_player_collision(bounds)
         .unwrap_or(false)
@@ -449,6 +453,7 @@ mod native {
                     pos: click.pos,
                     face: click.face,
                     point: click.point,
+                    inside: false,
                 };
                 let Some(cell) = remote::places_into(game, &hit, slot) else {
                     break;

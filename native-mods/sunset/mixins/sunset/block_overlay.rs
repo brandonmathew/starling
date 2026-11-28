@@ -65,7 +65,7 @@ pub(super) fn overlay(game: &Game<'_>, cam: &Camera, mods: &[Module], out: &mut 
 
     // Held light/scaffolding and animated shulker shapes use the same context
     // bounds as the host. Draw these directly, without outline_boxes()'s Vec.
-    if let Some(shape) = game.context_outline(hit.pos, state) {
+    if let Some(shape) = game.context_outline(hit.pos, state, true, &game.be_anims) {
         let b = translated(shape, position);
         if valid_box(b) {
             if fill >> 24 != 0 {

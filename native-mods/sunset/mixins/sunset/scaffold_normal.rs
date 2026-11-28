@@ -721,7 +721,7 @@ fn stands(game: &Game<'_>, x: f64, z: f64, y: i32) -> bool {
 // The game's own right click on `click`, if the game says it puts a block in one of the cells: the slot to the blocks
 // first (the game tells the server before the click), then the click.
 fn click(game: &mut Game<'_>, n: &mut Normal, click: Click, slot: usize, render: bool) -> Option<[i32; 3]> {
-    let hit = super::Hit { pos: click.pos, face: click.face, point: click.point };
+    let hit = super::Hit { pos: click.pos, face: click.face, point: click.point, inside: false };
     let cell = super::remote::sunset_remote::places_into(game, &hit, slot)?;
     if !n.cells.has(cell) {
         return None;

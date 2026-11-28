@@ -48,7 +48,7 @@ impl Game<'_> {
     }
 
     pub(in crate::game) fn sunset_baritone_click_counts(&self) -> [u32; 3] {
-        self.remote.as_ref().map_or([self.attack_clicks, self.use_clicks, 0], |r|
+        self.remote.as_ref().map_or([self.attack_clicks.count(), self.use_clicks.count(), 0], |r|
             horizon_client::interaction_input::sunset_owned_clicks::counts(&r.input))
     }
 
@@ -56,8 +56,8 @@ impl Game<'_> {
         if let Some(r) = self.remote.as_mut() {
             horizon_client::interaction_input::sunset_owned_clicks::cancel(&mut r.input, clicks);
         } else {
-            self.attack_clicks = self.attack_clicks.saturating_sub(clicks[0]);
-            self.use_clicks = self.use_clicks.saturating_sub(clicks[1]);
+            self.attack_clicks.remove(clicks[0]);
+            self.use_clicks.remove(clicks[1]);
         }
     }
 

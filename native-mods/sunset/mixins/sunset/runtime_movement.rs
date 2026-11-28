@@ -358,7 +358,7 @@ pub(super) fn bhop_hops(game: &Game<'_>, m: &Module) -> bool {
         && game.riding.is_none()
         && (m.b("When sneaking") || !game.keys.contains(&KeyCode::ShiftLeft))
         && (m.b("In liquids") || !(p.fluids.was_touching_water || p.is_in_lava()))
-        && !game.block_in_tag("minecraft:climbable", &game.block_name(feet))
+        && game.block_in_tag("minecraft:climbable", &game.block_name(feet)) != Some(true)
 }
 
 // NCP's distinct controller; actual attributes include Speed/Slowness and server modifications. Remove only the
@@ -529,7 +529,7 @@ pub(super) fn speed(game: &mut Game<'_>, m: &Module) -> Option<([f64; 2], Option
     let effect = |id: &str| game.potions.effects.amplifier(id).map_or(0.0, |a| f64::from(a + 1));
     // Sunset's stopSpeed.
     if p.fall_flying
-        || game.block_in_tag("minecraft:climbable", &game.block_name(feet))
+        || game.block_in_tag("minecraft:climbable", &game.block_name(feet)) == Some(true)
         || game.riding.is_some()
         || (!m.b("When sneaking") && held(KeyCode::ShiftLeft))
         || (vanilla && m.b("Only on ground") && !p.ground.on_ground)

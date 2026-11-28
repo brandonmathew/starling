@@ -281,10 +281,12 @@ fn fake_player(game: &mut Game<'_>, m: Option<&Module>) {
             mob.health = m.n("Health") as f32;
             if m.b("Copy inventory") {
                 let e = &mut mob.extra;
-                e.set_main_hand_stack(game.held().cloned());
-                e.off_hand = game.offhand.as_ref().map(|s| s.item.clone());
-                e.armor = game.armor.clone();
-                [e.head, e.chest, e.legs, e.feet] = std::array::from_fn(|i| game.armor[i].as_ref().map(|s| s.item.clone()));
+                e.equipment.set(horizon_items::equipment::MAINHAND, game.held().cloned());
+                e.equipment.set(horizon_items::equipment::OFFHAND, game.offhand.clone());
+                e.equipment.set(horizon_items::equipment::HEAD, game.armor[0].clone());
+                e.equipment.set(horizon_items::equipment::CHEST, game.armor[1].clone());
+                e.equipment.set(horizon_items::equipment::LEGS, game.armor[2].clone());
+                e.equipment.set(horizon_items::equipment::FEET, game.armor[3].clone());
             }
             game.mobs.push(mob);
             parity(|p| p.fake = true);
@@ -440,7 +442,7 @@ pub(super) fn use_blocked(game: &Game<'_>) -> bool {
 // the game makes it, or when that meets no block, the first water or lava along the look within reach as the block it
 // hits (its face the one the look comes in by).
 pub(super) fn liquid_pick(game: &Game<'_>) -> Option<Option<super::Hit>> {
-    if !LIQUID.load(Ordering::Relaxed) || game.forced_hit.is_some() || game.tick_hit.is_some() {
+    if !LIQUID.load(Ordering::Relaxed) || game.forced_hit.is_some() || game.tick_hit.get().is_some() {
         return None;
     }
     let Some((eye, dir)) = game.aim() else {
@@ -463,7 +465,7 @@ fn liquid_ray(game: &Game<'_>, eye: [f64; 3], dir: [f64; 3], reach: f64) -> Opti
                 let axis = (0..3).find(|&a| last[a] != pos[a]).unwrap_or(1);
                 let mut face = [0; 3];
                 face[axis] = (last[axis] - pos[axis]).signum();
-                return Some(super::Hit { pos, face, point });
+                return Some(super::Hit { pos, face, point, inside: false });
             }
             last = pos;
         }

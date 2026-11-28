@@ -294,6 +294,9 @@ fn dimension(game: &Game<'_>) -> (&'static str, (i32, i32), (i32, i32, i32)) {
         Dim::Overworld => ("minecraft:overworld", (-64, 384), (-64, 384, 63)),
         Dim::Nether => ("minecraft:the_nether", (0, 256), (0, 128, 32)),
         Dim::End => ("minecraft:the_end", (0, 256), (0, 128, 0)),
+        // A dimension past vanilla's three (a data pack's or a mod's): Starling added the
+        // variant; Sunset's generator table only knows vanilla's, so it reads as the overworld.
+        Dim::Extra(_) => ("minecraft:overworld", (-64, 384), (-64, 384, 63)),
     }
 }
 

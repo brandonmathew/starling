@@ -82,9 +82,9 @@ pub(super) fn shield_colour(game: &Game<'_>, two: &TwoD, mob: &Mob) -> Option<u3
     if mob.kind.id != "minecraft:player" {
         return None;
     }
-    let has = |item: &Option<std::sync::Arc<str>>| item.as_deref() == Some("minecraft:shield");
-    let holds = has(&mob.extra.main_hand) || has(&mob.extra.off_hand);
-    let raised = mob.extra.blocking && mob.extra.using_item > 0;
+    let holds = [horizon_items::equipment::MAINHAND, horizon_items::equipment::OFFHAND]
+        .iter().any(|&slot| mob.extra.equipment.get(slot).is_some_and(|s| &*s.item == "minecraft:shield"));
+    let raised = mob.extra.use_animation == horizon_core::use_animation::UseAnimation::Block && mob.extra.using_item > 0;
     let out = super::sunset_effects::shield_broken(game, mob.id);
     match mode {
         _ if out && mode != ShieldMode::Raised => Some(broken),
