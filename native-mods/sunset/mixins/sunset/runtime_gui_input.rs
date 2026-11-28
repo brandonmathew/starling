@@ -466,13 +466,14 @@ pub(super) fn gui_touch(game: &mut Game<'_>, t: &winit::event::Touch) -> bool {
             touch.last = at;
             if touch.mode == TouchMode::Scroll {
                 // A row of finger travel scrolls a row: half a wheel step is one row.
-                while touch.carry <= -row_h() {
+                let step = row_hh();
+                while touch.carry <= -step {
                     gui_wheel(game, -0.5);
-                    touch.carry += row_h();
+                    touch.carry += step;
                 }
-                while touch.carry >= row_h() {
+                while touch.carry >= step {
                     gui_wheel(game, 0.5);
-                    touch.carry -= row_h();
+                    touch.carry -= step;
                 }
             }
             with(|s| s.gui.touch = Some(touch));
