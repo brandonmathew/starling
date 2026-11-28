@@ -2023,16 +2023,6 @@ name = "sunset_packets"
 source = "packet_tap.rs"
 visibility = "pub"
 
-[[injection]]
-id = "packet_tap"
-kind = "RETURN"
-target = "horizon_client::net::Session::poll"
-helper = "packet_tap_hook.rs"
-bindings = [
-  { name = "session", ty = "&Session", value = "&*self" },
-  { name = "value", ty = "Vec<Event>", value = "$value" },
-]
-
 [[module]]
 id = "lead_policy"
 file = "crates/horizon-client/src/game.rs"
