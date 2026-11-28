@@ -1,9 +1,9 @@
 // Access to the private native click counters, kept in their owning module.
-pub fn counts(input: &super::InteractionInput) -> [u32; 3] { input.clicks }
+pub fn counts(input: &super::InteractionInput) -> [u32; 3] { [input.clicks[0].count(), input.clicks[1].count(), input.clicks[2].count()] }
 
 pub fn cancel(input: &mut super::InteractionInput, owned: [u32; 3]) {
     for (pending, ours) in input.clicks.iter_mut().zip(owned) {
-        *pending = pending.saturating_sub(ours);
+        pending.remove(ours);
     }
 }
 
