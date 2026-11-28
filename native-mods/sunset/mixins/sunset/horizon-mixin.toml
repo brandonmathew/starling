@@ -864,7 +864,7 @@ target = "horizon_client::game::native_hooks::Game<'_>::native_touch"
 helper = "touch.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "t", ty = "&winit::event::Touch", value = "t" },
+  { name = "t", ty = "&winit::event::Touch", value = "_t" },
 ]
 
 [[module]]
