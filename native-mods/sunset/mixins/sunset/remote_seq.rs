@@ -72,14 +72,14 @@ pub(crate) fn set_breaking(game: &mut Game<'_>, done: f32) {
 
 // No Break Reset: the item in hand is no longer the one the break began with (the game would start it again).
 pub(crate) fn breaking_item_changed(game: &Game<'_>) -> bool {
-    // (game.main_hand_key)() in parentheses on purpose: the build's adapt step rewrites a
-    // plain .main_hand_key() call to the id-string variant, and this compares whole stacks.
-    game.remote.as_ref().is_some_and(|r| r.destroying.is_some() && r.destroying_item != (game.main_hand_key)())
+    // Spelled Game::main_hand_key(game) on purpose: the build's adapt step rewrites a plain
+    // .main_hand_key() call to the id-string variant, and this compares whole stacks.
+    game.remote.as_ref().is_some_and(|r| r.destroying.is_some() && r.destroying_item != Game::main_hand_key(game))
 }
 
 // ...so the break goes on with the new one.
 pub(crate) fn keep_breaking(game: &mut Game<'_>) {
-    let held = (game.main_hand_key)(); // Parenthesised: see breaking_item_changed.
+    let held = Game::main_hand_key(game); // Full-path call: see breaking_item_changed.
     if let Some(r) = game.remote.as_mut() {
         r.destroying_item = held;
     }
