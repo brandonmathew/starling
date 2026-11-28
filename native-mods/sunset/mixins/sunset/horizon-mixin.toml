@@ -1149,7 +1149,6 @@ target = "horizon_client_render::sprites::Sprites::register"
 helper = "water_sprites.rs"
 bindings = [
   { name = "this", ty = "&mut Sprites", value = "&mut *self" },
-  { name = "root", ty = "&Path", value = "root" },
   { name = "name", ty = "&str", value = "name" },
   { name = "decoded", ty = "&crate::sprite_cache::Decoded", value = "&decoded" },
 ]
@@ -1363,7 +1362,6 @@ kind = "HEAD"
 target = "horizon_client_render::font::Font::load"
 helper = "font_hook.rs"
 bindings = [
-  { name = "root", ty = "&Path", value = "root" },
 ]
 
 # Since nightly 9f42064 the HUD atlas loads its fonts through load_over (pack overlay over the game resources).
@@ -1373,7 +1371,6 @@ kind = "HEAD"
 target = "horizon_client_render::font::Font::load_over"
 helper = "font_over_hook.rs"
 bindings = [
-  { name = "root", ty = "&Path", value = "root" },
 ]
 
 [[injection]]
