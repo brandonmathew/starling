@@ -3,7 +3,12 @@ fn sunset_text_hook(game: &Game<'_>, batch: &mut HudBatch, text: &str, at: [f32;
     if !horizon_protocol::connection::sunset_lifecycle::RUNTIME.running() { return std::ops::ControlFlow::Continue(()); }
 
     if !horizon_client::font::sunset_font::enabled() {
-        return std::ops::ControlFlow::Continue(());
+        // Sunset's callers pass plain RGB, and Starling's native_text skips a colour whose alpha byte
+        // is 0 — handed on, the line would draw nothing. With Sunset's own font not installed, draw
+        // the line with the game's font at full alpha instead.
+        let [_, r, g, b] = rgb.to_be_bytes();
+        batch.text_styled(&game.gui.atlas, &horizon_client::text::Text::literal(text), at[0], at[1], horizon_client::hud::rgba(r, g, b, 0xFF), shadow);
+        return std::ops::ControlFlow::Break(());
     }
     horizon_client::font::sunset_font::sync(&game.gui.atlas.font, batch.scale);
     // Each glyph on whole screen pixels, and a soft shadow a screen pixel away in place of Minecraft's hard one.
