@@ -160,7 +160,7 @@ pub fn protect(text: &Text) -> Option<Text> {
     let mut out = Text::default();
     let mut push = |s: &str, style: &Style| match out.spans.last_mut() {
         Some(last) if last.style == *style => last.text.push_str(s),
-        _ => out.spans.push(Span { text: s.to_owned(), style: style.clone() }),
+        _ => out.spans.push(Span::new(s.to_owned(), style.clone())),
     };
     let mut at = 0;
     let mut one = [0u8; 4];
@@ -216,8 +216,8 @@ mod tests {
         set(Some(map(&[("vstxx", "You")])));
         let red = Style::color(0xFF0000);
         let mut t = Text::default();
-        t.spans.push(Span { text: "<vs".into(), style: Style::default() });
-        t.spans.push(Span { text: "txx".into(), style: red.clone() });
+        t.spans.push(Span::new("<vs", Style::default()));
+        t.spans.push(Span::new("txx", red.clone()));
         t.spans.push(Span { text: "> hi".into(), style: Style::default() });
         let out = protect(&t).expect("a name split over two spans");
         assert_eq!(out.plain(), "<You> hi");
