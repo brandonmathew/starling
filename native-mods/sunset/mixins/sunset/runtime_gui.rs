@@ -38,6 +38,28 @@ pub(super) enum Drag {
     Hud(&'static str, f32, f32),
 }
 
+// A finger on the GUI (Starling's touch), followed from its landing to its lift: where it started
+// and last was (GUI units), and what it has become.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Touch {
+    pub(super) id: u64,
+    pub(super) start: (f32, f32),
+    pub(super) last: (f32, f32),
+    pub(super) mode: TouchMode,
+    // Finger travel not yet spent on a scroll step, in GUI units.
+    pub(super) carry: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum TouchMode {
+    // Down on a module row, not yet slid: a tap (a click) if it lifts so, a scroll if it slides.
+    Pending,
+    // The press was given to the GUI at once: what it took (a header, a slider, the window) drags.
+    Drag,
+    // Sliding over the panels: the finger scrolls the list under it.
+    Scroll,
+}
+
 #[derive(Clone, Debug)]
 pub(super) struct Gui {
     pub(super) profile_menu: Option<super::sunset_profile_menu::Menu>,
@@ -59,6 +81,8 @@ pub(super) struct Gui {
     // The text editor over the panels (a left click on a text setting), the GUI's width when it last drew, and
     // whether the key just pressed was the editor's already (from the window's own event, with its text).
     pub(super) editor: Option<Editor>,
+    // The finger on the GUI, if one is down (touch only; a mouse never lands here).
+    pub(super) touch: Option<Touch>,
     // A module's settings in their own window (ClickGUI Settings: Window).
     pub(super) window: Option<Win>,
     pub(super) view_w: f32,
@@ -184,6 +208,7 @@ impl Default for Gui {
             closing: false,
             select_all: false,
             editor: None,
+            touch: None,
             window: None,
             view_w: 0.0,
             typed: false,

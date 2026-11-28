@@ -852,6 +852,19 @@ bindings = [
   { name = "button", ty = "winit::event::MouseButton", value = "button" },
 ]
 
+# Starling only: every Android touch funnels through mobile_touch, and while playing none of them
+# become mouse presses — the GUI takes the touches that land on it here.
+[[injection]]
+id = "touch_gui"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::mobile_controls::Game<'_>::mobile_touch"
+helper = "touch.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "t", ty = "&winit::event::Touch", value = "t" },
+]
+
 [[module]]
 id = "extras"
 file = "crates/horizon-client/src/game.rs"
