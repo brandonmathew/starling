@@ -1231,17 +1231,6 @@ bindings = [
 ]
 
 [[injection]]
-id = "multitask_click"
-kind = "HEAD"
-target = "horizon_client::game::network::remote::Game<'_>::remote_mouse"
-helper = "multitask_click.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "button", ty = "winit::event::MouseButton", value = "button" },
-  { name = "pressed", ty = "bool", value = "pressed" },
-]
-
-[[injection]]
 id = "portal_before"
 kind = "HEAD"
 target = "horizon_client::game::nether_portal::Game<'_>::client_portal_effect"
