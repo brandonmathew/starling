@@ -110,6 +110,10 @@ impl ClickQueue {
         self.count -= taken;
         taken
     }
+    /// Drop up to `clicks` queued clicks.
+    pub fn remove(&mut self, clicks: u32) {
+        self.count = self.count.saturating_sub(clicks);
+    }
     /// Add the clicks of `other`, queued after these.
     pub fn merge(&mut self, other: Self) {
         self.refused |= other.refused;
