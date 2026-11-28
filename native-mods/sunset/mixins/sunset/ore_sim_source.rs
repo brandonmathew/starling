@@ -12,6 +12,7 @@ pub fn ore_sim(
     data: &Arc<GeneratorData>,
     preset: &str,
     dimension: &str,
+    seed: i64,
     build: (i32, i32),
     generation: (i32, i32, i32),
 ) -> Result<Option<OreSim>, String> {
@@ -22,7 +23,7 @@ pub fn ore_sim(
         .source_catalog
         .decode(&source_json)
         .map_err(|e| e.to_string())?
-        .resolve(&data.presets)
+        .resolve(&data.presets, seed)
         .map_err(|e| e.to_string())?;
     let decoration = data.decoration_for(&source_json, &source).map_err(|e| e.to_string())?;
     let context = super::super::anchor::WorldGenerationContext::new(generation.0, generation.1, generation.2);

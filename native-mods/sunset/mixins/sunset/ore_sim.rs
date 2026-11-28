@@ -341,7 +341,7 @@ impl Sim {
             if !current() { return; }
             let loaded = horizon_client::vanillagen::shared_data(&dir, registry)
                 .map_err(|e| e.to_string())
-                .and_then(|data| ore_sim(&data, "minecraft:normal", key.2, build, generation));
+                .and_then(|data| ore_sim(&data, "minecraft:normal", key.2, key.1, build, generation));
             if !current() { return; }
             let sim = match loaded {
                 Ok(Some(sim)) if sim.roots() > 0 => sim,
