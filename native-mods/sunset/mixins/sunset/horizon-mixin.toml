@@ -1356,7 +1356,7 @@ bindings = [
   { name = "batch", ty = "&mut HudBatch", value = "batch" },
   { name = "text", ty = "&str", value = "text" },
   { name = "at", ty = "[f32; 2]", value = "at" },
-  { name = "rgb", ty = "u32", value = "rgb" },
+  { name = "rgb", ty = "u32", value = "argb" },
   { name = "shadow", ty = "bool", value = "shadow" },
 ]
 
