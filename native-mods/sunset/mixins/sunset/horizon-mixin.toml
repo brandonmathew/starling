@@ -1332,6 +1332,7 @@ bindings = [
   { name = "facts", ty = "&BlockFacts", value = "facts" },
   { name = "camera", ty = "[f64; 3]", value = "camera" },
   { name = "near", ty = "&NearPlane", value = "near" },
+  { name = "seen", ty = "&dyn Fn(BlockStateId, [i32; 3]) -> BlockStateId", value = "seen" },
 ]
 
 [[injection]]

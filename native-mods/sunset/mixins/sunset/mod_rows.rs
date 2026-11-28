@@ -21,14 +21,14 @@ pub fn removed(ui: &mut OptionsUi, row: usize) {
             *i -= 1;
         }
     }
-    match ui.selected_native_key {
+    match ui.selected_mod_key {
         Some((i, _)) if i == row => {
-            ui.selected_native_key = None;
-            if ui.selected_key == Some(super::NATIVE_KEY) {
+            ui.selected_mod_key = None;
+            if ui.selected_key == Some(super::MOD_KEY) {
                 ui.selected_key = None;
             }
         }
-        Some((i, k)) if i > row => ui.selected_native_key = Some((i - 1, k)),
+        Some((i, k)) if i > row => ui.selected_mod_key = Some((i - 1, k)),
         _ => {}
     }
     // Keyboard and pad focus name widgets of the page as it was drawn.
@@ -46,18 +46,18 @@ mod tests {
     fn a_removed_row_closes_its_page_and_moves_the_later_ones_up() {
         let mut ui = OptionsUi::default();
         ui.stack = vec![Page::Main, Page::Mods, Page::NativeMod(2)];
-        ui.selected_key = Some(super::super::NATIVE_KEY);
-        ui.selected_native_key = Some((2, 1));
+        ui.selected_key = Some(super::super::MOD_KEY);
+        ui.selected_mod_key = Some((2, 1));
         removed(&mut ui, 2);
         assert_eq!(ui.stack, [Page::Main, Page::Mods]);
-        assert_eq!((ui.selected_key, ui.selected_native_key), (None, None));
+        assert_eq!((ui.selected_key, ui.selected_mod_key), (None, None));
 
         ui.stack = vec![Page::Main, Page::Mods, Page::NativeMod(3)];
-        ui.selected_key = Some(super::super::NATIVE_KEY);
-        ui.selected_native_key = Some((3, 0));
+        ui.selected_key = Some(super::super::MOD_KEY);
+        ui.selected_mod_key = Some((3, 0));
         removed(&mut ui, 1);
         assert_eq!(ui.stack, [Page::Main, Page::Mods, Page::NativeMod(2)]);
-        assert_eq!(ui.selected_native_key, Some((2, 0)));
+        assert_eq!(ui.selected_mod_key, Some((2, 0)));
         assert!(ui.selected_key.is_some());
 
         // Opened straight on the page (`open_at`): the list takes its place.
