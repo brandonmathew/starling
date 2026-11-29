@@ -423,7 +423,12 @@ pub(super) fn gui_touch(game: &mut Game<'_>, t: &winit::event::Touch) -> bool {
         with(|s| s.gui.touch = None);
         return false;
     }
-    let at = (t.location.x as f32 / gui_scale(), t.location.y as f32 / gui_scale());
+    // A touch location is physical pixels. The GUI's places are in its own units: the game's GUI
+    // pixels (the game's scale down from physical, as its own touch code divides) and then
+    // gui_scale down from there, the same space the mouse cursor already lives in.
+    let gs = game.gui_scale().map_or(1.0, |s| s.max(1) as f32);
+    let gui_px = (t.location.x as f32 / gs, t.location.y as f32 / gs);
+    let at = (gui_px.0 / gui_scale(), gui_px.1 / gui_scale());
     match t.phase {
         TouchPhase::Started => {
             if with(|s| s.gui.touch.is_some()) {
@@ -434,7 +439,7 @@ pub(super) fn gui_touch(game: &mut Game<'_>, t: &winit::event::Touch) -> bool {
             if !modal && hit.is_none() {
                 return false;
             }
-            game.cursor = (t.location.x as f32, t.location.y as f32);
+            game.cursor = gui_px;
             let mode = if !modal && matches!(hit, Some((_, Hit::Module(_)))) {
                 // A module row acts on the press itself, so its tap waits for the lift: a slide
                 // starting here is a scroll, not a toggle.
@@ -451,7 +456,7 @@ pub(super) fn gui_touch(game: &mut Game<'_>, t: &winit::event::Touch) -> bool {
             let Some(mut touch) = with(|s| s.gui.touch.filter(|o| o.id == t.id)) else {
                 return false;
             };
-            game.cursor = (t.location.x as f32, t.location.y as f32);
+            game.cursor = gui_px;
             match touch.mode {
                 TouchMode::Pending => {
                     let (dx, dy) = (at.0 - touch.start.0, at.1 - touch.start.1);
@@ -487,7 +492,7 @@ pub(super) fn gui_touch(game: &mut Game<'_>, t: &winit::event::Touch) -> bool {
             match touch.mode {
                 TouchMode::Pending => {
                     if t.phase == TouchPhase::Ended {
-                        game.cursor = (t.location.x as f32, t.location.y as f32);
+                        game.cursor = gui_px;
                         gui_press(game, MouseButton::Left);
                     }
                 }
